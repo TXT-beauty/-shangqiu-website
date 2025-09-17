@@ -1,0 +1,288 @@
+<!DOCTYPE html> 
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>商丘首页</title>
+  <style>
+     body {
+        font-family: "微软雅黑", sans-serif;
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(135deg, #f8f9fa, #e6f0ff);
+        color: #333;
+        overflow-x: hidden;
+     }
+
+    /* 导航栏 */
+    .nav {
+      background: #2c3e50;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      transition: box-shadow 0.3s, background 0.3s;
+    }
+    .nav.scrolled {
+      background: rgba(44,62,80,0.95);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      backdrop-filter: blur(6px);
+    }
+    .nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+    }
+    .nav li {
+      margin: 0 10px;
+    }
+    .nav li a {
+      display: block;
+      color: #fff;
+      padding: 14px 20px;
+      text-decoration: none;
+      font-size: 16px;
+      position: relative;
+      transition: 0.3s;
+    }
+    .nav li a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 5px;
+      width: 0;
+      height: 2px;
+      background: #1abc9c;
+      transition: width 0.3s;
+    }
+    .nav li a:hover::after {
+      width: 100%;
+    }
+
+    /* 内容 */
+    .content {
+      width: 85%;
+      max-width: 1100px;
+      margin: 30px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease;
+    }
+    .content.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .title {
+      text-align: center;
+      color: #1abc9c;
+      font-size: 32px;
+      margin-bottom: 10px;
+      animation: fadeInDown 1s ease;
+    }
+    .info {
+      text-align: center;
+      color: #777;
+      margin-bottom: 25px;
+    }
+
+    /* 图片样式 */
+    .img-box {
+      text-align: center;
+      margin: 20px 0;
+    }
+    .img-box img {
+      max-width: 100%;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+      transition: transform 0.4s, filter 0.4s;
+    }
+    .img-box img:hover {
+      transform: scale(1.05);
+      filter: brightness(1.1);
+    }
+
+    /* 鼠标经过切换图像 */
+    .hover-img {
+      width: 400px;
+      height: auto;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.4s;
+    }
+    .hover-img:hover {
+      transform: rotate(3deg) scale(1.05);
+    }
+
+    /* 小轮播图 */
+    .carousel {
+      position: relative;
+      width: 100%;
+      max-width: 800px;
+      margin: 20px auto;
+      overflow: hidden;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+    .carousel img {
+      width: 100%;
+      display: none;
+    }
+    .carousel img.active {
+      display: block;
+      animation: fadeIn 1s ease;
+    }
+
+    h2 {
+      color: #2c3e50;
+      border-left: 5px solid #1abc9c;
+      padding-left: 10px;
+      margin-top: 30px;
+    }
+    ul li {
+      margin: 12px 0;
+      line-height: 1.6;
+    }
+    ul li strong {
+      color: #1abc9c;
+    }
+
+    /* 返回顶部按钮 */
+    #backTop {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #1abc9c;
+      color: #fff;
+      padding: 10px 15px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+      display: none;
+      transition: 0.3s;
+    }
+    #backTop:hover {
+      background: #16a085;
+    }
+
+    /* 动画 */
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+    @keyframes fadeInDown {
+      from {opacity: 0; transform: translateY(-30px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+  <!-- 导航栏 -->
+  <div class="nav">
+    <ul>
+      <li><a href="untitled1.html">首页</a></li>
+      <li><a href="‌info.html">相关信息</a></li>
+      <li><a href="environment.html">地理环境</a></li>
+      <li><a href="layout.html">景区布局</a></li>
+    </ul>
+  </div>
+
+  <!-- 内容 -->
+  <div class="content">
+    <h1 class="title">商丘首页</h1>
+    <p class="info">发布时间：2025年9月17日 星期三 | 作者：<span style="color:#e74c3c">某某某</span></p>
+
+    <!-- 图像映射 -->
+    <div class="img-box">
+      <img src="商丘.jpg" width="700" height="505" alt="商丘图片" usemap="#shangqiuMap">
+      <map name="shangqiuMap">
+        <area shape="rect" coords="50,50,300,200" href="info.html" alt="相关信息" title="点击查看相关信息">
+        <area shape="circle" coords="500,300,100" href="environment.html" alt="地理环境" title="点击查看地理环境">
+        <area shape="rect" coords="600,100,780,250" href="layout.html" alt="景区布局" title="点击查看景区布局">
+      </map>
+    </div>
+
+    <!-- 鼠标经过切换图像 -->
+    <div class="img-box">
+      <img src="商丘1.jpg" class="hover-img" alt="风景1">
+	  <img src="商丘4.jpg" class="hover-img" alt="风景2">
+	  <img src="商丘5.jpg" class="hover-img" alt="风景3">
+	  <img src="商丘6.jpg" class="hover-img" alt="风景4">
+		
+    </div>
+
+    <!-- 小轮播图 -->
+    <div class="carousel">
+      <img src="商丘7.jpg" class="active" alt="风景1">
+      <img src="商丘2.jpg" alt="风景2">
+      <img src="商丘3.jpg" alt="风景3">
+    </div>
+
+    <h2>商丘是国家历史文化名城，有着悠久的历史和灿烂的文化</h2>
+    <p>它是华夏文明的重要发祥地之一，早在新石器时代，就有人类在这里繁衍生息...</p>
+
+    <h2>商丘古城</h2>
+    <ul>
+      <li><strong>历史沿革：</strong>商丘古城已有 4000 余年的建城史，是中华文明的重要发源地之一。这里是商部族的起源地，也是商朝早期的都城所在，中国历史上第一位商人王亥便诞生于此。古城内保存着完好的明清时期城池格局，其外圆内方的形制，宛如一枚巨大的铜钱，寓意着 "天圆地方，阴阳合和"，这种布局在全国极为罕见。漫步城中，你可以探访古朴的街巷、巍峨的城楼和肃穆的祠堂，聆听那些与商汤、孔子、范仲淹等历史名人相关的动人传说。商丘古城不仅是一座历史的丰碑，更是一部活态的文化长卷，静静诉说着华夏文明的辉煌过往。</li>
+      <li><strong>建筑特色：</strong>古城外圆内方，形如古铜钱，寓意天圆地方、阴阳和合。外为郭城，内为砖城，中间环绕着宽阔的护城河，形成三道坚固的防线。城内棋盘式的街道布局规整，明清风格的四合院错落有致。北城门拱辰门气势恢宏，南城门拱阳门端庄秀丽，东西两门也各具特色。漫步城中，明代的归德府文庙、侯氏故居等古迹星罗棋布，诉说着古城的辉煌历史。如今，商丘古城不仅是全国重点文物保护单位，更是展现中国古代城市规划和建筑艺术的珍贵典范。</li>
+      <li><strong>文化底蕴：</strong>中华五千年文明史的缩影，承载着厚重的历史积淀。自商部族在此起源，商汤在此建亳都，这里便成为华夏文明的重要发祥地之一。古城历经千年沧桑，保存了从夏商到明清各个时期的文化遗存。外圆内方的城池格局、保存完好的明清街巷、古朴典雅的四合院建筑，共同构成了一座立体的历史博物馆。这里不仅是商文化的发源地，也是孔子祖籍、范仲淹求学执教之地，文化名人辈出。漫步城中，仿佛穿越时空，尽览中华文明的发展轨迹，感受历史的厚重与沧桑。</li>
+      <li><strong>荣誉称号：</strong>1986 年被国务院公布为国家级历史文化名城，其历史可追溯至四千多年前。古城布局独特，外圆内方，形似铜钱，护城河环绕四周，这种设计在国内实属罕见。城内保存着大量明清时期的古建筑，如归德府文庙、侯氏故居等，棋盘式的街道布局和古朴的四合院展现了古代城市规划的高超水平。作为商文化的发源地，这里孕育了丰富的历史故事和名人传说。如今，商丘古城不仅是研究中国古代城市发展的重要实例，也是吸引众多游客前来探寻历史文化的旅游胜地。</li>
+    </ul>
+  </div>
+
+  <!-- 返回顶部按钮 -->
+  <div id="backTop">↑</div>
+
+  <script>
+    // 返回顶部
+    const backTop = document.getElementById("backTop");
+    window.onscroll = function() {
+      if (document.documentElement.scrollTop > 300) {
+        backTop.style.display = "block";
+      } else {
+        backTop.style.display = "none";
+      }
+    };
+    backTop.onclick = function() {
+      window.scrollTo({top: 0, behavior: "smooth"});
+    };
+
+    // 滚动触发内容显示
+    const contents = document.querySelectorAll('.content');
+    window.addEventListener("scroll", () => {
+      contents.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 100) {
+          el.classList.add("show");
+        }
+      });
+    });
+
+    // 轮播图
+    let index = 0;
+    const images = document.querySelectorAll(".carousel img");
+    setInterval(() => {
+      images[index].classList.remove("active");
+      index = (index + 1) % images.length;
+      images[index].classList.add("active");
+    }, 3000);
+
+    // 鼠标经过切换图像
+    const hoverImage = document.getElementById("hoverImage");
+    let toggle = true;
+    hoverImage.onmouseover = () => {
+      hoverImage.src = toggle ? "商丘2.jpg" : "商丘1.jpg";
+      toggle = !toggle;
+    };
+    hoverImage.onmouseout = () => {
+      hoverImage.src = "商丘1.jpg";
+    };
+  </script>
+</body>
+</html>
